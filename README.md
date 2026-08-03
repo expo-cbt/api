@@ -4,6 +4,9 @@
 ![.NET](https://img.shields.io/badge/.NET-9.x-5C2D91.svg)
 ![PostgreSQL](https://img.shields.io/badge/Postgres-18.x-316192.svg)
 
+![Azure](https://img.shields.io/badge/azure-%230072C6.svg?style=for-the-badge&logo=microsoftazure&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+
 ## Setup
 
 ```sh
