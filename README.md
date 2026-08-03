@@ -10,10 +10,7 @@
 git clone https://github.com/expo-cbt/api.git
 cd api
 
-uv sync
-uv run manage.py migrate
-uv run manage.py createsuperuser
-uv run manage.py runserver
-
-cp .env.example .env
+dotnet restore
+dotnet ef database update
+dotnet watch run
 ```
