@@ -1,4 +1,4 @@
-# ExpoCBT API/Web Service
+# ExpoCBT Web Service API
 
 ![C#](https://img.shields.io/badge/C%23-13.x-239120.svg)
 ![.NET](https://img.shields.io/badge/.NET-9.x-5C2D91.svg)
