@@ -2,6 +2,8 @@
 
 ## Setup
 
+Download and install [.NET SDK 9](https://dotnet.microsoft.com/en-us/download)
+
 ```sh
 mkdir api
 cd api
