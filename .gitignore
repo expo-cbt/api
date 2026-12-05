@@ -1,0 +1,45 @@
+# Build results
+bin/
+obj/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+
+# Rider/JetBrains
+.idea/
+
+# VS Code
+.vscode/
+
+# NuGet
+*.nupkg
+packages/
+
+# Environment/secrets
+appsettings.Development.json
+appsettings.*.local.json
+.env
+
+# Logs
+*.log
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+Data/*.db
+Data/*.db-shm
+Data/*.db-wal
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test results
+TestResults/
+*.trx
+
+__ignore__/
+wip/
