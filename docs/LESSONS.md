@@ -4,7 +4,7 @@
 
 - Initialize Web API project - GitHub
 - Setup folder structure (Vertical Slice)
-- Create **Todos** endpoint
+- Create *Todos* endpoint
 - - Model
 - - DTOs
 - - Controller
@@ -59,7 +59,7 @@
 ### Sub-module 5A
 
 - Add authentication (AuthN)
-- - Configure **ASP.NET Core Identity**
+- - Configure *ASP.NET Core Identity*
 
 ### Sub-module 5B
 
@@ -79,13 +79,13 @@
 ### Sub-module 5C
 
 - Configure CORS protection (Cross-Origin Resource Sharing)
-- Configure Swagger auth
+- Configure Swagger authentication
 
 ## Module 6 - E2E Testing 🧪
 
 - Add integration tests - Playwright
 - - Auth flow
-- - Exam flow
+- - Exam<>Result flow
 
 # Exam Project ❤️
 
