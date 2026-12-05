@@ -1,4 +1,4 @@
-# Lessons
+# Lessons ... 10+
 
 ## Module 1 - Endpoint Lifecycle ♻️
 
@@ -93,13 +93,13 @@
 
 ```sh
 # Models
-/ Setting
+/ Setting/AppSetting
 / UserSetting
 / Notification
 / AuditLog
 ```
 
-- Implement Result snapshot data pipeline - Azure Blob Storage (optional) ✨
+- (Optional) Implement Result snapshot data pipeline - Azure Blob Storage ✨
 
 # Resources 🌐
 
