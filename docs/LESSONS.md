@@ -1,13 +1,13 @@
 # Lessons
 
-## Module 1 - Request Lifecycle ♻️
+## Module 1 - Endpoint Lifecycle ♻️
 
-- Initialize Web API project (GitHub)
+- Initialize Web API project - GitHub
 - Setup folder structure (Vertical Slice)
-- Create `Todos` endpoint
-- - Controller
+- Create **Todos** endpoint
 - - Model
 - - DTOs
+- - Controller
 - - Service
 - - Repository
 
@@ -22,12 +22,12 @@
 ## Module 3 - Deployment 🚀
 
 - Configure Swagger documentation
-- Clean up `Program.cs`
-- Deploy web service (Azure App Services)
+- - Clean up `Program.cs`
+- Deploy web service - Azure App Services
 
 ## Module 4 - Capstone Project 💚
 
-- Configure PostgreSQL database (Azure Flexible Server)
+- Configure PostgreSQL database - Azure Flexible Server
 - [Create ExpoCBT API endpoints](https://github.com/expo-cbt/_lib/blob/main/lecture-notes/ai-product-engineering/3b_DATA_MODEL.md)
 
 ### Sub-module 4A
@@ -59,13 +59,13 @@
 ### Sub-module 5A
 
 - Add authentication (AuthN)
-- - Configure ASP.NET Core Identity
+- - Configure **ASP.NET Core Identity**
 
 ### Sub-module 5B
 
 - Add authorization (AuthZ)
-- - Role-based
-- - Policy-based
+- - Role-based authorization
+- - Policy-based authorization
 
 ```sh
 # Models
@@ -83,13 +83,9 @@
 
 ## Module 6 - E2E Testing 🧪
 
-- Add integration tests (Playwright)
-
-```sh
-# Models
-User
-Result
-```
+- Add integration tests - Playwright
+- - Auth flow
+- - Exam flow
 
 # Exam Project ❤️
 
@@ -103,7 +99,7 @@ Result
 / AuditLog
 ```
 
-- Implement Result snapshot data pipeline (Azure Blob Storage) ✨
+- Implement Result snapshot data pipeline - Azure Blob Storage (optional) ✨
 
 # Resources 🌐
 
