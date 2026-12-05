@@ -12,6 +12,7 @@ obj/
 
 # VS Code
 .vscode/
+*.http
 
 # NuGet
 *.nupkg
