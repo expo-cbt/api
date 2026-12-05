@@ -1,6 +1,6 @@
 # Lessons
 
-## Module 1 - Request Lifecycle
+## Module 1 - Request Lifecycle ♻️
 
 - Initialize Web API project (GitHub)
 - Setup folder structure (Vertical Slice)
@@ -11,7 +11,7 @@
 - - Service
 - - Repository
 
-## Module 2 - Database
+## Module 2 - Database 📂
 
 - Configure database
 - - SQLite adapter
@@ -19,37 +19,56 @@
 - - Migrations
 - - Seeders
 
-## Module 3 - Deployment
+## Module 3 - Deployment 🚀
 
 - Configure Swagger documentation
-- Configure Swagger docs and auth
 - Clean up `Program.cs`
 - Deploy web service (Azure App Services)
 
-## Module 4 - Development
+## Module 4 - Capstone Project 💚
 
 - Configure PostgreSQL database (Azure Flexible Server)
 - [Create ExpoCBT API endpoints](https://github.com/expo-cbt/_lib/blob/main/lecture-notes/ai-product-engineering/3b_DATA_MODEL.md)
 
+### Sub-module 4A
+
 ```sh
+# Models
 / User
 / Exam
-/ Admission
+```
+
+### Sub-module 4B
+
+```sh
+# Models
 / Question
 / Answer
+```
+
+### Sub-module 4C
+
+```sh
+# Models
+/ Admission
 / Result
 ```
 
-## Module 5 - Security
+## Module 5 - Security ⚠️
+
+### Sub-module 5A
 
 - Add authentication (AuthN)
 - - Configure ASP.NET Core Identity
+
+### Sub-module 5B
 
 - Add authorization (AuthZ)
 - - Role-based
 - - Policy-based
 
 ```sh
+# Models
 / Resource
 / Role
 / Permission
@@ -57,14 +76,37 @@
 / UserRole
 ```
 
+### Sub-module 5C
+
 - Configure CORS protection (Cross-Origin Resource Sharing)
 - Configure Swagger auth
 
-## Module 6 - E2E Testing
+## Module 6 - E2E Testing 🧪
 
 - Add integration tests (Playwright)
 
-# Resources
+```sh
+# Models
+User
+Result
+```
+
+# Exam Project ❤️
+
+- Extend ExpoCBT API endpoints
+
+```sh
+# Models
+/ Setting
+/ UserSetting
+/ Notification
+/ AuditLog
+```
+
+- Implement Result snapshot data pipeline (Azure Blob Storage) ✨
+
+# Resources 🌐
 
 - https://github.com/expo-cbt/_lib/tree/main/lecture-notes/ai-product-engineering
+- https://github.com/expo-cbt/_lib/blob/main/lecture-notes/ai-product-engineering/3b_DATA_MODEL.md
 - https://jsonplaceholder.typicode.com/todos
