@@ -4,25 +4,25 @@
 
 - Initialize Web API project - GitHub
 - Setup folder structure (Vertical Slice)
-- Create *Todos* endpoint
-- - Model
-- - DTOs
-- - Controller
-- - Service
-- - Repository
+- Create ***Todos*** endpoint
+  - Model
+  - DTOs
+  - Controller
+  - Service
+  - Repository
 
 ## Module 2 - Database 📂
 
 - Configure database
-- - SQLite adapter
-- - Database schema `AppDbContext.cs`
-- - Migrations
-- - Seeders
+  - SQLite adapter
+  - Database schema `AppDbContext.cs`
+  - Migrations
+  - Seeders
 
 ## Module 3 - Deployment 🚀
 
 - Configure Swagger documentation
-- - Clean up `Program.cs`
+  - Clean up `Program.cs`
 - Deploy web service - Azure App Services
 
 ## Module 4 - Capstone Project 💚
@@ -59,13 +59,13 @@
 ### Sub-module 5A
 
 - Add authentication (AuthN)
-- - Configure *ASP.NET Core Identity*
+  - Configure ***ASP.NET Core Identity***
 
 ### Sub-module 5B
 
 - Add authorization (AuthZ)
-- - Role-based authorization
-- - Policy-based authorization
+  - Role-based authorization
+  - Policy-based authorization
 
 ```sh
 # Models
@@ -84,10 +84,10 @@
 ## Module 6 - E2E Testing 🧪
 
 - Add integration tests - Playwright
-- - Auth flow
-- - Exam<>Result flow
+  - Auth flow
+  - Exam<>Result flow
 
-# Exam Project ❤️
+## Exam Project ❤️
 
 - Extend ExpoCBT API endpoints
 
@@ -101,7 +101,7 @@
 
 - (Optional) Implement Result snapshot data pipeline - Azure Blob Storage ✨
 
-# Resources 🌐
+## Resources 🌐
 
 - https://github.com/expo-cbt/_lib/tree/main/lecture-notes/ai-product-engineering
 - https://github.com/expo-cbt/_lib/blob/main/lecture-notes/ai-product-engineering/3b_DATA_MODEL.md

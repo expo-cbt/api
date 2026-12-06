@@ -1,8 +1,8 @@
 # Vertical Slice Architecture (VSA)
 
-Organize modules by feature, not by type (technical layer). Each feature has everything it needs (route, controller, validation, service, repository, model) in one folder.
+> Organize modules by feature, not by type (technical layer). Each feature has everything it needs (route, controller, validation, service, repository, model) in one folder.
 
-## Pros
+#### Advantages
 
 - A change touches one folder, so PRs are smaller and merge conflicts are rarer.
 - New devs can find everything for a feature in one place.
