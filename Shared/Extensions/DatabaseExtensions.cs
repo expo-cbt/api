@@ -14,8 +14,7 @@ public static class DatabaseExtensions
     /// </summary>
     public static IServiceCollection AddSqliteDatabase(this IServiceCollection services, IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString("DefaultConnection")
-            ?? "Data Source=Data/dump.db";
+        var connectionString = configuration.GetConnectionString("DefaultConnection");
 
         services.AddDbContext<AppDbContext>(options =>
             options.UseSqlite(connectionString));

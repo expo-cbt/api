@@ -17,3 +17,43 @@ dotnet restore
 dotnet ef database update
 dotnet watch run
 ```
+
+## Documentation
+
+### Startup
+
+---
+
+> Download and install [.NET SDK 9](https://dotnet.microsoft.com/en-us/download)
+
+```sh
+mkdir api
+cd api
+
+dotnet new webapi -n api --no-https --use-controllers -o .
+
+dotnet add package MediatR
+dotnet add package Microsoft.EntityFrameworkCore --version 9.0.14
+dotnet add package Microsoft.EntityFrameworkCore.Tools --version 9.0.14
+dotnet add package Microsoft.EntityFrameworkCore.Design --version 9.0.14
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version 9.0.4
+```
+
+### Extensions
+
+- .NET Install Tool - Microsoft
+- C# - Microsoft
+- C# Dev Kit - Microsoft ☑️
+- REST Client - Huachao Mao
+- SQLite - alexcvzz
+- Misc
+  - Code Spell Checker - Street Side Software
+  - Prettier - Code formatter - Prettier
+
+### Resources
+
+---
+
+- [ASP.NET Core Full Course For Beginners (.NET 10)](https://youtu.be/YbRe4iIVYJk)
+- [.NET 9 Web API & Entity Framework 🚀 Full Course: CRUD, Code-First Migrations & SQL Server](https://youtu.be/AKjG2tjI07U)
+- [JWT Authentication with .NET 9 🚀 Full Course with Roles, JSON Web Tokens & Refresh Tokens](https://youtu.be/6EEltKS8AwA)

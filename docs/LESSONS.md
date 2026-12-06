@@ -2,14 +2,35 @@
 
 ## Module 1 - Endpoint Lifecycle ♻️
 
-- Initialize Web API project - GitHub
-- Setup folder structure (Vertical Slice)
+- [Setup .NET environment](../README.md)
+- [Install VS Code extensions](../README.md)
+- Initialize Web API project
+  - `Ctrl + Shift + P`
+    - .NET: New Project...
+    - ASP.NET Core Web API
+- Add version control - GitHub 🔴
+- Prepare folder structure (Vertical Slice)
+
+```sh
+Api/
+│
+├── Data/
+├── Features/
+├── Shared/
+├── appsettings.json
+├── Api.csproj
+├── Api.http
+└── Program.cs
+```
+
 - Create [Todos] endpoint
   - Model
-  - DTOs
+  - DTOs + Validation
   - Controller
   - Service
   - Repository
+
+- Test endpoints `Api.http`
 
 ## Module 2 - Database 📂
 
@@ -18,6 +39,8 @@
   - Database schema `AppDbContext.cs`
   - Migrations
   - Seeders
+- Configure database auto-seed
+- Explore database `Data/dump.db`
 
 ## Module 3 - Deployment 🚀
 

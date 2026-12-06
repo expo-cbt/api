@@ -22,12 +22,15 @@ Features/
 ## Adding a New Feature
 
 ### 1. Create Feature Folder
+
 ```bash
 Features/Products/
 ```
 
 ### 2. Create Domain Model
+
 **Features/Products/Product.cs**
+
 ```csharp
 namespace ChloeApi.Features.Products;
 
@@ -43,7 +46,9 @@ public class Product
 ```
 
 ### 3. Create DTOs
+
 **Features/Products/DTOs/CreateProductDto.cs**
+
 ```csharp
 namespace ChloeApi.Features.Products.DTOs;
 
@@ -56,7 +61,9 @@ public class CreateProductDto
 ```
 
 ### 4. Create Repository Interface
+
 **Features/Products/IProductRepository.cs**
+
 ```csharp
 namespace ChloeApi.Features.Products;
 
@@ -71,7 +78,9 @@ public interface IProductRepository
 ```
 
 ### 5. Create Repository Implementation
+
 **Features/Products/ProductRepository.cs**
+
 ```csharp
 namespace ChloeApi.Features.Products;
 
@@ -123,7 +132,9 @@ public class ProductRepository : IProductRepository
 ```
 
 ### 6. Create Service Interface
+
 **Features/Products/IProductService.cs**
+
 ```csharp
 using ChloeApi.Features.Products.DTOs;
 
@@ -140,7 +151,9 @@ public interface IProductService
 ```
 
 ### 7. Create Service Implementation
+
 **Features/Products/ProductService.cs**
+
 ```csharp
 using ChloeApi.Features.Products.DTOs;
 
@@ -148,11 +161,11 @@ namespace ChloeApi.Features.Products;
 
 public class ProductService : IProductService
 {
-    private readonly IProductRepository _repository;
+    private readonly IProductRepository _rep;
 
     public ProductService(IProductRepository repository)
     {
-        _repository = repository;
+        _rep = repository;
     }
 
     // Implement interface methods...
@@ -160,7 +173,9 @@ public class ProductService : IProductService
 ```
 
 ### 8. Create Controller
+
 **Features/Products/ProductsController.cs**
+
 ```csharp
 using Microsoft.AspNetCore.Mvc;
 using ChloeApi.Features.Products;
@@ -216,7 +231,9 @@ public class ProductsController : ControllerBase
 ```
 
 ### 9. Register in Program.cs
+
 Add to `Program.cs`:
+
 ```csharp
 // Register feature services
 builder.Services.AddScoped<IProductRepository, ProductRepository>();

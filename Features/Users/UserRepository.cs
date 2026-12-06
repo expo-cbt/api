@@ -3,58 +3,53 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ExpoCbtApi.Features.Users;
 
-public class UserRepository : IUserRepository
+public class UserRepository(AppDbContext context) : IUserRepository
 {
-    private readonly AppDbContext _context;
-
-    public UserRepository(AppDbContext context)
-    {
-        _context = context;
-    }
+    private readonly AppDbContext _ctx = context;
 
     public async Task<User?> GetByIdAsync(int id)
     {
-        return await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
+        return await _ctx.Users.FirstOrDefaultAsync(u => u.Id == id);
     }
 
     public async Task<IEnumerable<User>> GetAllAsync()
     {
-        return await _context.Users.ToListAsync();
+        return await _ctx.Users.ToListAsync();
     }
 
     public async Task<User> CreateAsync(User user)
     {
         user.CreatedAt = DateTime.UtcNow;
         user.UpdatedAt = DateTime.UtcNow;
-        _context.Users.Add(user);
-        await _context.SaveChangesAsync();
+        _ctx.Users.Add(user);
+        await _ctx.SaveChangesAsync();
         return user;
     }
 
     public async Task<User?> UpdateAsync(int id, User user)
     {
-        var existing = await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
+        var existing = await _ctx.Users.FirstOrDefaultAsync(u => u.Id == id);
         if (existing == null) return null;
 
         existing.Name = user.Name;
         existing.Email = user.Email;
         existing.UpdatedAt = DateTime.UtcNow;
-        await _context.SaveChangesAsync();
+        await _ctx.SaveChangesAsync();
         return existing;
     }
 
     public async Task<bool> DeleteAsync(int id)
     {
-        var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
+        var user = await _ctx.Users.FirstOrDefaultAsync(u => u.Id == id);
         if (user == null) return false;
 
-        _context.Users.Remove(user);
-        await _context.SaveChangesAsync();
+        _ctx.Users.Remove(user);
+        await _ctx.SaveChangesAsync();
         return true;
     }
 
     public async Task<bool> ExistsByEmailAsync(string email)
     {
-        return await _context.Users.AnyAsync(u => u.Email == email);
+        return await _ctx.Users.AnyAsync(u => u.Email == email);
     }
 }

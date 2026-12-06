@@ -1,11 +1,12 @@
-@ChloeApi_HostAddress = http://localhost:5248
+@BaseUrl = http://localhost:5248
+@BaseApiUrl = http://localhost:5248/api
 
-GET {{ChloeApi_HostAddress}}/openapi/v1.json
+GET {{BaseUrl}}/openapi/v1.json
 Accept: application/json
 
 ###
 
-GET {{ChloeApi_HostAddress}}/weatherforecast/
+GET {{BaseApiUrl}}/users/
 Accept: application/json
 
 ###

@@ -1,21 +1,5 @@
 # Cheatsheet
 
-## Setup
-
-Download and install [.NET SDK 9](https://dotnet.microsoft.com/en-us/download)
-
-```sh
-mkdir api
-cd api
-
-dotnet new webapi -n api --no-https --use-controllers -o .
-
-dotnet add package MediatR
-dotnet add package Microsoft.EntityFrameworkCore --version 9.0.14
-dotnet add package Microsoft.EntityFrameworkCore.Design --version 9.0.14
-dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version 9.0.4
-```
-
 ```json
 // appsettings.Development.json
 {
