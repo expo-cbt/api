@@ -16,6 +16,9 @@ cd api
 dotnet restore
 dotnet ef database update
 dotnet watch run
+
+#  Local:   http://localhost:5248
+#  Live:    https://expocbt.azurewebsites.net/api
 ```
 
 ## Documentation
@@ -32,7 +35,7 @@ cd api
 
 dotnet new webapi -n api --no-https --use-controllers -o .
 
-dotnet add package MediatR
+dotnet add package DotNetEnv
 dotnet add package Microsoft.EntityFrameworkCore --version 9.0.14
 dotnet add package Microsoft.EntityFrameworkCore.Tools --version 9.0.14
 dotnet add package Microsoft.EntityFrameworkCore.Design --version 9.0.14

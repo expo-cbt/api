@@ -71,9 +71,9 @@ MyApp/
 │   │   ├── IUserRepository.cs
 │   │   ├── User.cs
 │   │   └── DTOs/
-│   │       ├── CreateUserDto.cs
-│   │       ├── UpdateUserDto.cs
-│   │       └── UserResponseDto.cs
+│   │       ├── CreateUserRequest.cs
+│   │       ├── UpdateUserRequest.cs
+│   │       └── UserResponse.cs
 │   │
 │   ├── Products/
 │   │   ├── ProductsController.cs

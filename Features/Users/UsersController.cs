@@ -28,11 +28,11 @@ public class UsersController : ControllerBase
     /// <returns>List of all users</returns>
     /// <response code="200">Returns list of users</response>
     [HttpGet]
-    [ProducesResponseType(typeof(ApiResponse<IEnumerable<UserResponseDto>>), 200)]
-    public async Task<ActionResult<ApiResponse<IEnumerable<UserResponseDto>>>> GetAll()
+    [ProducesResponseType(typeof(ApiResponse<IEnumerable<UserResponse>>), 200)]
+    public async Task<ActionResult<ApiResponse<IEnumerable<UserResponse>>>> GetAll()
     {
         var users = await _userService.GetAllUsersAsync();
-        return Ok(ApiResponse<IEnumerable<UserResponseDto>>.Ok(users, "Users retrieved successfully"));
+        return Ok(ApiResponse<IEnumerable<UserResponse>>.Ok(users, "Users retrieved successfully"));
     }
 
     /// <summary>
@@ -43,48 +43,48 @@ public class UsersController : ControllerBase
     /// <response code="200">Returns the user</response>
     /// <response code="404">User not found</response>
     [HttpGet("{id}")]
-    [ProducesResponseType(typeof(ApiResponse<UserResponseDto>), 200)]
+    [ProducesResponseType(typeof(ApiResponse<UserResponse>), 200)]
     [ProducesResponseType(404)]
-    public async Task<ActionResult<ApiResponse<UserResponseDto>>> GetById(int id)
+    public async Task<ActionResult<ApiResponse<UserResponse>>> GetById(int id)
     {
         var user = await _userService.GetUserByIdAsync(id);
-        return Ok(ApiResponse<UserResponseDto>.Ok(user!, "User retrieved successfully"));
+        return Ok(ApiResponse<UserResponse>.Ok(user!, "User retrieved successfully"));
     }
 
     /// <summary>
     /// Create a new user
     /// </summary>
-    /// <param name="createUserDto">User data</param>
+    /// <param name="createUserResponse">User data</param>
     /// <returns>Created user</returns>
     /// <response code="201">User created successfully</response>
     /// <response code="400">Invalid input data</response>
     /// <response code="409">Email already exists</response>
     [HttpPost]
-    [ProducesResponseType(typeof(ApiResponse<UserResponseDto>), 201)]
+    [ProducesResponseType(typeof(ApiResponse<UserResponse>), 201)]
     [ProducesResponseType(400)]
     [ProducesResponseType(409)]
-    public async Task<ActionResult<ApiResponse<UserResponseDto>>> Create(CreateUserDto createUserDto)
+    public async Task<ActionResult<ApiResponse<UserResponse>>> Create(CreateUserRequest createUserResponse)
     {
-        var user = await _userService.CreateUserAsync(createUserDto);
+        var user = await _userService.CreateUserAsync(createUserResponse);
         return CreatedAtAction(nameof(GetById), new { id = user.Id },
-            ApiResponse<UserResponseDto>.Ok(user, "User created successfully"));
+            ApiResponse<UserResponse>.Ok(user, "User created successfully"));
     }
 
     /// <summary>
     /// Update an existing user
     /// </summary>
     /// <param name="id">The user ID</param>
-    /// <param name="updateUserDto">Updated user data</param>
+    /// <param name="updateUserResponse">Updated user data</param>
     /// <returns>Updated user</returns>
     /// <response code="200">User updated successfully</response>
     /// <response code="404">User not found</response>
     [HttpPut("{id}")]
-    [ProducesResponseType(typeof(ApiResponse<UserResponseDto>), 200)]
+    [ProducesResponseType(typeof(ApiResponse<UserResponse>), 200)]
     [ProducesResponseType(404)]
-    public async Task<ActionResult<ApiResponse<UserResponseDto>>> Update(int id, UpdateUserDto updateUserDto)
+    public async Task<ActionResult<ApiResponse<UserResponse>>> Update(int id, UpdateUserRequest updateUserResponse)
     {
-        var user = await _userService.UpdateUserAsync(id, updateUserDto);
-        return Ok(ApiResponse<UserResponseDto>.Ok(user!, "User updated successfully"));
+        var user = await _userService.UpdateUserAsync(id, updateUserResponse);
+        return Ok(ApiResponse<UserResponse>.Ok(user!, "User updated successfully"));
     }
 
     /// <summary>

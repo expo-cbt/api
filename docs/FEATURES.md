@@ -14,9 +14,9 @@ Features/
 │   ├── IUserRepository.cs         (Repository interface)
 │   ├── User.cs                    (Domain model)
 │   └── DTOs/
-│       ├── CreateUserDto.cs
-│       ├── UpdateUserDto.cs
-│       └── UserResponseDto.cs
+│       ├── CreateUserRequest.cs
+│       ├── UpdateUserRequest.cs
+│       └── UserResponse.cs
 ```
 
 ## Adding a New Feature
@@ -161,11 +161,11 @@ namespace ChloeApi.Features.Products;
 
 public class ProductService : IProductService
 {
-    private readonly IProductRepository _rep;
+    private readonly IProductRepository _repo;
 
     public ProductService(IProductRepository repository)
     {
-        _rep = repository;
+        _repo = repository;
     }
 
     // Implement interface methods...

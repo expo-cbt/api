@@ -4,9 +4,9 @@ namespace ExpoCbtApi.Features.Users;
 
 public interface IUserService
 {
-    Task<UserResponseDto?> GetUserByIdAsync(int id);
-    Task<IEnumerable<UserResponseDto>> GetAllUsersAsync();
-    Task<UserResponseDto> CreateUserAsync(CreateUserDto createUserDto);
-    Task<UserResponseDto?> UpdateUserAsync(int id, UpdateUserDto updateUserDto);
+    Task<UserResponse?> GetUserByIdAsync(int id);
+    Task<IEnumerable<UserResponse>> GetAllUsersAsync();
+    Task<UserResponse> CreateUserAsync(CreateUserRequest createUserResponse);
+    Task<UserResponse?> UpdateUserAsync(int id, UpdateUserRequest updateUserResponse);
     Task<bool> DeleteUserAsync(int id);
 }

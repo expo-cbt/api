@@ -4,7 +4,12 @@
 // appsettings.Development.json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Host=your-project.supabase.co;Port=5432;Database=postgres;Username=postgres;Password=your-password"
+    "Default": "Host=your-project.supabase.co;Port=5432;Database=postgres;Username=postgres;Password=your-password"
+  },
+  "Jwt": {
+    "Issuer": "my-api",
+    "Audience": "my-api-clients",
+    "Key": "replace-with-a-long-random-secret-at-least-32-chars"
   },
   "Logging": {
     "LogLevel": {
@@ -48,7 +53,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
 var app = builder.Build();
 

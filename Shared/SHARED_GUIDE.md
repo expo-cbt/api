@@ -24,6 +24,7 @@ Shared/
 ### Examples:
 
 **IRepository.cs** - Generic repository interface
+
 ```csharp
 public interface IRepository<T> where T : class
 {
@@ -36,6 +37,7 @@ public interface IRepository<T> where T : class
 ```
 
 **IService.cs** - Generic service interface
+
 ```csharp
 public interface IService<TRequest, TResponse>
 {
@@ -48,6 +50,7 @@ public interface IService<TRequest, TResponse>
 ```
 
 **IUnitOfWork.cs** - Coordinate multiple repositories
+
 ```csharp
 public interface IUnitOfWork
 {
@@ -58,12 +61,14 @@ public interface IUnitOfWork
 ```
 
 **What to put here:**
+
 - ✅ Interfaces for core operations
 - ✅ Abstract base classes
 - ✅ Generic contracts
 - ✅ Feature-agnostic interfaces
 
 **What NOT to put here:**
+
 - ❌ Concrete implementations
 - ❌ Feature-specific logic
 - ❌ Feature models
@@ -77,6 +82,7 @@ public interface IUnitOfWork
 ### Examples:
 
 **LoggingBehavior.cs** - Log all requests/responses
+
 ```csharp
 public class LoggingBehavior
 {
@@ -93,6 +99,7 @@ public class LoggingBehavior
 ```
 
 **ValidationBehavior.cs** - Reusable validation logic
+
 ```csharp
 public class ValidationBehavior
 {
@@ -103,17 +110,19 @@ public class ValidationBehavior
 ```
 
 **CachingBehavior.cs** - Caching decorator pattern
+
 ```csharp
 public class CachingBehavior
 {
     private readonly IMemoryCache _cache;
-    
+
     public T GetOrCreate<T>(string key, Func<T> factory, TimeSpan duration) { }
     public void Remove(string key) { }
 }
 ```
 
 **AuthorizationBehavior.cs** - Permission checks
+
 ```csharp
 public class AuthorizationBehavior
 {
@@ -123,6 +132,7 @@ public class AuthorizationBehavior
 ```
 
 **What to put here:**
+
 - ✅ Logging logic
 - ✅ Validation rules
 - ✅ Caching strategies
@@ -131,6 +141,7 @@ public class AuthorizationBehavior
 - ✅ Audit trails
 
 **What NOT to put here:**
+
 - ❌ Feature-specific behavior
 - ❌ Business logic
 - ❌ Feature models
@@ -140,6 +151,7 @@ public class AuthorizationBehavior
 ## 📋 Other Folders
 
 ### **Exceptions/**
+
 Custom exception types used across features.
 
 ```csharp
@@ -152,6 +164,7 @@ Custom exception types used across features.
 ```
 
 ### **Responses/**
+
 Standardized API response models.
 
 ```csharp
@@ -162,6 +175,7 @@ Standardized API response models.
 ```
 
 ### **Middleware/**
+
 HTTP pipeline middlewares.
 
 ```csharp
@@ -173,6 +187,7 @@ HTTP pipeline middlewares.
 ```
 
 ### **Extensions/**
+
 Extension methods for DI and middleware setup.
 
 ```csharp
@@ -187,6 +202,7 @@ Extension methods for DI and middleware setup.
 ## 📖 Usage Patterns
 
 ### Pattern 1: Repository Pattern
+
 ```csharp
 // In Features/Users/UserRepository.cs
 public class UserRepository : IRepository<User>
@@ -196,6 +212,7 @@ public class UserRepository : IRepository<User>
 ```
 
 ### Pattern 2: Service with Behavior
+
 ```csharp
 // In Features/Users/UserService.cs
 public class UserService
@@ -203,18 +220,19 @@ public class UserService
     private readonly ValidationBehavior _validation;
     private readonly LoggingBehavior _logging;
 
-    public async Task<UserResponseDto> CreateAsync(CreateUserDto dto)
+    public async Task<UserResponse> CreateAsync(CreateUserRequest dto)
     {
         _validation.ValidateString(dto.Name, "Name");
         _validation.ValidateEmail(dto.Email);
         _logging.LogRequest("/users", "POST", dto);
-        
+
         // Process...
     }
 }
 ```
 
 ### Pattern 3: Middleware Chain
+
 ```csharp
 // In Program.cs
 app.UseExceptionHandling();     // Shared/Middleware
@@ -231,14 +249,16 @@ app.MapControllers();           // Features
 ✅ **Reusable** - Don't duplicate logic in features  
 ✅ **Well-documented** - Comments explain why, not what  
 ✅ **DRY principle** - Don't repeat yourself  
-✅ **Loose coupling** - Use interfaces, not concrete types  
+✅ **Loose coupling** - Use interfaces, not concrete types
 
 ---
 
 ## 📝 Adding New Abstractions/Behaviors
 
 ### New Repository Type?
+
 Create in `Abstractions/`:
+
 ```csharp
 public interface IProductRepository : IRepository<Product>
 {
@@ -247,7 +267,9 @@ public interface IProductRepository : IRepository<Product>
 ```
 
 ### New Cross-Cutting Concern?
+
 Create in `Behaviors/`:
+
 ```csharp
 public class AuditBehavior
 {
@@ -256,6 +278,7 @@ public class AuditBehavior
 ```
 
 Then register in `Program.cs`:
+
 ```csharp
 builder.Services.AddScoped<AuditBehavior>();
 ```
@@ -280,11 +303,11 @@ builder.Services.AddFeatures();  // Calls extension method
 
 ## ✨ Summary
 
-| Folder | Purpose | Contains |
-|--------|---------|----------|
-| **Abstractions/** | Contracts & interfaces | IRepository, IService, base classes |
-| **Behaviors/** | Cross-cutting logic | Logging, validation, caching, auth |
-| **Exceptions/** | Custom exceptions | AppException, NotFoundException, etc. |
-| **Responses/** | API response models | ApiResponse<T>, ErrorResponse |
-| **Middleware/** | HTTP pipeline | Exception handling, logging middleware |
-| **Extensions/** | Setup helpers | DI registration, endpoint mapping |
+| Folder            | Purpose                | Contains                               |
+| ----------------- | ---------------------- | -------------------------------------- |
+| **Abstractions/** | Contracts & interfaces | IRepository, IService, base classes    |
+| **Behaviors/**    | Cross-cutting logic    | Logging, validation, caching, auth     |
+| **Exceptions/**   | Custom exceptions      | AppException, NotFoundException, etc.  |
+| **Responses/**    | API response models    | ApiResponse<T>, ErrorResponse          |
+| **Middleware/**   | HTTP pipeline          | Exception handling, logging middleware |
+| **Extensions/**   | Setup helpers          | DI registration, endpoint mapping      |

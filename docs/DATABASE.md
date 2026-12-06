@@ -64,6 +64,7 @@ dotnet ef migrations list
 ### Using SQLite Browser (Optional)
 
 Download **DB Browser for SQLite** to view/edit data visually:
+
 - https://sqlitebrowser.org/
 
 Open `ChloeApi.db` with the browser to inspect tables and data.
@@ -81,6 +82,7 @@ sqlite3 ChloeApi.db "SELECT * FROM Users;"
 ## 📊 Database Schema
 
 **Users Table:**
+
 ```sql
 CREATE TABLE [Users] (
     [Id] INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -94,15 +96,17 @@ CREATE TABLE [Users] (
 ## ⚙️ Configuration
 
 **appsettings.json:**
+
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Data Source=ChloeApi.db"
+    "Default": "Data Source=ChloeApi.db"
   }
 }
 ```
 
 **Program.cs:**
+
 ```csharp
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(connectionString));
@@ -115,7 +119,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 ✅ Perfect for development & small projects  
 ✅ Zero configuration  
 ✅ Built-in with .NET  
-✅ Easy to backup (just copy the .db file)  
+✅ Easy to backup (just copy the .db file)
 
 ## 🔧 Switching Databases
 
