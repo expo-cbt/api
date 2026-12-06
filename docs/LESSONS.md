@@ -57,7 +57,7 @@ Api/
 
 ```sh
 # Models
-/ User
+/ User (AppUser)
 / Exam
 ```
 
@@ -83,6 +83,13 @@ Api/
 
 - Add authentication (AuthN)
   - Configure [ASP.NET Core Identity]
+  - Implement JSON Web Token (JWT)
+  - Implement Refresh Token
+
+```sh
+using Microsoft.AspNetCore.Identity;
+AppUser : IdentityUser (AspNetUsers)
+```
 
 ### Sub-module 5B
 
@@ -92,11 +99,11 @@ Api/
 
 ```sh
 # Models
-/ Resource
-/ Role
-/ Permission
-/ RolePermission
-/ UserRole
+/ Resource ❌
+/ Role (AspNetRoles)
+/ Permission (PermissionsConstant)
+/ RolePermission (AspNetRoleClaims)
+/ UserRole (AspNetUserRoles)
 ```
 
 ### Sub-module 5C
@@ -116,7 +123,7 @@ Api/
 
 ```sh
 # Models
-/ Setting/AppSetting
+/ Setting (or AppSetting)
 / UserSetting
 / Notification
 / AuditLog

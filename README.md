@@ -62,3 +62,4 @@ dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version 9.0.4
 - [Julio Casal - ASP.NET Core Full Course For Beginners (.NET 10) - ](https://youtu.be/YbRe4iIVYJk)
 - [Patrick God - .NET 9 Web API & Entity Framework 🚀 Full Course: CRUD, Code-First Migrations & SQL Server](https://youtu.be/AKjG2tjI07U)
 - [Patrick God - JWT Authentication with .NET 9 🚀 Full Course with Roles, JSON Web Tokens & Refresh Tokens](https://youtu.be/6EEltKS8AwA)
+- [Sameer Saini - ASP.NET Authentication using Identity in 10 Minutes - Authentication and Authorization in .NET8](https://youtu.be/V-S5JZJUvvU)
