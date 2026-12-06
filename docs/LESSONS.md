@@ -1,4 +1,4 @@
-# Lessons ... 10+
+# ExpoCBT API Lessons ... ^10
 
 ## Module 1 - Endpoint Lifecycle ♻️
 
@@ -122,7 +122,12 @@ Api/
 / AuditLog
 ```
 
-- (Optional) Implement Result snapshot data pipeline - Azure Blob Storage ✨
+## BONUS Project ... ^3 ✨
+
+- (Optional) Implement Result Snapshot data pipeline
+  - Background jobs and workers - Hangfire
+  - Real-time WebSockets - SignalR
+  - Azure Blob Storage
 
 ## Resources 🌐
 
