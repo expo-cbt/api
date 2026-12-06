@@ -4,7 +4,7 @@
 
 - Initialize Web API project - GitHub
 - Setup folder structure (Vertical Slice)
-- Create ***Todos*** endpoint
+- Create [Todos] endpoint
   - Model
   - DTOs
   - Controller
@@ -59,7 +59,7 @@
 ### Sub-module 5A
 
 - Add authentication (AuthN)
-  - Configure ***ASP.NET Core Identity***
+  - Configure [ASP.NET Core Identity]
 
 ### Sub-module 5B
 
