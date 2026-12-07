@@ -9,9 +9,22 @@
     - .NET: New Project...
     - ASP.NET Core Web API
 - Add version control - GitHub 🔴
+- Update ports in `launchSettings.json` (8000, 8001)
+- Test endpoints `Api.http`
+
+### Sub-module 1A
+
 - Prepare folder structure (Vertical Slice)
 
 ```sh
+# C# Naming Convention
+PascalCase: folders, files, classes, props, methods, constants, endpoint names\* (by default)
+camelCase: params, args, variables
+_camelCase: private props (fields)
+```
+
+```sh
+# Vertical Slice Architecture (VSA)
 Api/
 │
 ├── Data/
@@ -23,14 +36,14 @@ Api/
 └── Program.cs
 ```
 
+- Update `Program.cs`
+  - Refactor `Program.cs`
 - Create [Todos] endpoint
   - Model
   - DTOs + Validation
   - Controller
   - Service
   - Repository
-
-- Test endpoints `Api.http`
 
 ## Module 2 - Database 📂
 
@@ -45,7 +58,7 @@ Api/
 ## Module 3 - Deployment 🚀
 
 - Configure Swagger documentation
-  - Clean up `Program.cs`
+  - Refactor `Program.cs`
 - Deploy web service - Azure App Services
 
 ## Module 4 - Capstone Project 💚
@@ -85,6 +98,7 @@ Api/
   - Configure [ASP.NET Core Identity]
   - Implement JSON Web Token (JWT)
   - Implement Refresh Token
+  - Implement Rate Limiting
 
 ```sh
 using Microsoft.AspNetCore.Identity;
@@ -108,6 +122,7 @@ AppUser : IdentityUser (AspNetUsers)
 
 ### Sub-module 5C
 
+- Update AllowedHosts in `appsettings.json`
 - Configure CORS protection (Cross-Origin Resource Sharing)
 - Configure Swagger authentication
 
@@ -125,7 +140,7 @@ AppUser : IdentityUser (AspNetUsers)
 # Models
 / Setting (or AppSetting)
 / UserSetting
-/ Notification
+/ Notification (use SignalR)
 / AuditLog
 ```
 

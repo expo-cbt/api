@@ -24,4 +24,10 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="__ignore__/**/*.cs" />
+    <Content Remove="__ignore__/**/*" />
+    <EmbeddedResource Remove="__ignore__/**/*" />
+    <None Remove="__ignore__/**/*" />
+  </ItemGroup>
 </Project>

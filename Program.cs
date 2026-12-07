@@ -1,32 +1,22 @@
-using ExpoCbtApi.Shared.Extensions;
+using ExpoCbtApi.Features.Todos;
 
 DotNetEnv.Env.Load();
 
+// Creates the application builder and initializes configuration, logging, and dependency injection.
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
-builder.Services.AddSwaggerDocumentation();
-builder.Services.AddSqliteDatabase(builder.Configuration);
-builder.Services.AddFeatures();
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<ITodoRepository, TodoRepository>();
 
+// Builds the configured web application and prepares the HTTP request pipeline.
 var app = builder.Build();
 
-// Initialize database
-await app.InitializeDatabaseAsync();
-
-// Configure the HTTP request pipeline
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwaggerDocumentation();
-}
-
-app.MapOpenApi();
-app.UseExceptionHandling();
 app.UseHttpsRedirection();
-app.UseAuthorization();
+app.MapOpenApi();
 app.MapControllers();
-app.MapFeatures();
 
+// Starts the application and listens for incoming HTTP requests.
+app.Logger.LogWarning("Hello, Word!, {x}", builder.Configuration["App:Url"]);
 app.Run();

@@ -6,7 +6,7 @@ Accept: application/json
 
 ###
 
-GET {{BaseApiUrl}}/users/
+GET {{BaseApiUrl}}/todos/
 Accept: application/json
 
 ###
