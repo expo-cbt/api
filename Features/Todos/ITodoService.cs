@@ -4,6 +4,6 @@ namespace ExpoCbtApi.Features.Todos;
 
 public interface ITodoService
 {
-    Task<IEnumerable<TodoResponse>> Index(CancellationToken ct);
-    Task<TodoResponse> Store(CreateTodoRequest req, CancellationToken ct);
+    Task<IEnumerable<TodoResponse>> GetAllAction(CancellationToken ct);
+    Task<TodoResponse> CreateAction(CreateTodoRequest req, CancellationToken ct);
 }

@@ -42,7 +42,7 @@ Api/
   - Controller
   - DTOs
   - Repository (Rx)
-  - Model
+  - Entity
   - Validation
   - Service (Sx)
 
@@ -53,8 +53,6 @@ Api/
   - SQLite adapter
   - Database schema `AppDbContext.cs` (\_ctx)
   - Migrations
-  - Seeders
-- Configure database auto-seed
 - Explore database `Data/dump.db`
 
 ## Module 3 - Deployment 🚀
@@ -68,7 +66,11 @@ Api/
 
 - Configure PostgreSQL database - Azure Flexible Server
   - Configure environment variables
+  - Configure Options Pattern
 - [Create ExpoCBT API endpoints](https://github.com/expo-cbt/_lib/blob/main/lecture-notes/ai-product-engineering/3b_DATA_MODEL.md)
+  - Add request validation rules - FluentValidation
+  - Add entity configurations
+  - Add seed data - Bogus
 
 ### Sub-module 4A
 

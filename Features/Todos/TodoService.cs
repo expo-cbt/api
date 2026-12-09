@@ -6,9 +6,9 @@ public class TodoService(ITodoRepository todoRepository) : ITodoService
 {
     private readonly ITodoRepository _todoRx = todoRepository;
 
-    public async Task<IEnumerable<TodoResponse>> Index(CancellationToken ct)
+    public async Task<IEnumerable<TodoResponse>> GetAllAction(CancellationToken ct)
     {
-        var todos = await _todoRx.ListTodos(ct);
+        var todos = await _todoRx.GetAllQuery(ct);
         var res = todos.Select(todo => new TodoResponse
         (
             todo.Id,
@@ -19,10 +19,10 @@ public class TodoService(ITodoRepository todoRepository) : ITodoService
         return res;
     }
 
-    public async Task<TodoResponse> Store(CreateTodoRequest req, CancellationToken ct)
+    public async Task<TodoResponse> CreateAction(CreateTodoRequest req, CancellationToken ct)
     {
         var payload = new CreateTodoPayload(1, req.Title, false);
-        var todo = await _todoRx.CreateTodo(payload, ct);
+        var todo = await _todoRx.CreateCommand(payload, ct);
         var res = new TodoResponse
         (
             todo.Id,

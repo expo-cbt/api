@@ -17,17 +17,15 @@ dotnet restore
 dotnet ef database update
 dotnet watch run
 
-#  Local:   http://localhost:5248
+#  Local:   http://localhost:8000
 #  Live:    https://expocbt.azurewebsites.net/api
 ```
 
 ## Documentation
 
-### Startup
+#### Startup
 
----
-
-> Download and install [.NET SDK 9](https://dotnet.microsoft.com/en-us/download)
+[Download and install .NET SDK](https://dotnet.microsoft.com/en-us/download)
 
 ```sh
 mkdir api
@@ -35,31 +33,55 @@ cd api
 
 dotnet new webapi -n api --no-https --use-controllers -o .
 
-dotnet add package DotNetEnv
-dotnet add package Microsoft.EntityFrameworkCore --version 9.0.14
-dotnet add package Microsoft.EntityFrameworkCore.Tools --version 9.0.14
-dotnet add package Microsoft.EntityFrameworkCore.Design --version 9.0.14
-dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL --version 9.0.4
+dotnet add package Microsoft.EntityFrameworkCore
+dotnet add package Microsoft.EntityFrameworkCore.Tools
+dotnet add package Microsoft.EntityFrameworkCore.Design
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite
 ```
 
-### Extensions
-
----
+#### VS Code Extensions
 
 - .NET Install Tool - Microsoft
 - C# - Microsoft
 - C# Dev Kit - Microsoft ☑️
 - REST Client - Huachao Mao
 - SQLite - alexcvzz
-- Misc
+- Others...
   - Code Spell Checker - Street Side Software
   - Prettier - Code formatter - Prettier
 
-### Resources
+## Cheatsheet
 
----
+#### Migrations
+
+```sh
+dotnet ef migrations add CreateTodo --output-dir Data/Migrations
+dotnet ef database update
+
+# Rollback
+dotnet ef migrations remove
+
+# Fresh: drop DB, re-apply everything
+dotnet ef database drop --force
+dotnet ef database update
+
+# Refresh: roll back via Down(), then re-apply
+dotnet ef database update 0
+dotnet ef database update
+```
+
+#### Upgrade Packages
+
+```sh
+dotnet tool install --global dotnet-outdated-tool
+dotnet outdated --upgrade
+```
+
+## Resources
 
 - [Julio Casal - ASP.NET Core Full Course For Beginners (.NET 10) - ](https://youtu.be/YbRe4iIVYJk)
 - [Patrick God - .NET 9 Web API & Entity Framework 🚀 Full Course: CRUD, Code-First Migrations & SQL Server](https://youtu.be/AKjG2tjI07U)
 - [Patrick God - JWT Authentication with .NET 9 🚀 Full Course with Roles, JSON Web Tokens & Refresh Tokens](https://youtu.be/6EEltKS8AwA)
 - [Sameer Saini - ASP.NET Authentication using Identity in 10 Minutes - Authentication and Authorization in .NET8](https://youtu.be/V-S5JZJUvvU)
+- [Nick Chapsas - The New Way to Seed Your Database in .NET 9](https://youtu.be/ESPp3uVmKhU)
+- [Pooma Soysa - Master the Options Pattern in .NET 9 with Dependency Injection | ASP.NET Core Tutorial](https://youtu.be/IGnTWoX4YLY)

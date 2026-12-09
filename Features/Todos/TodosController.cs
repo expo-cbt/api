@@ -12,14 +12,14 @@ public class TodosController(ITodoService todoService) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<TodoResponse>>> GetAll(CancellationToken ct)
     {
-        var res = await _todoSx.Index(ct);
+        var res = await _todoSx.GetAllAction(ct);
         return Ok(res);
     }
 
     [HttpPost]
     public async Task<ActionResult<TodoResponse>> Create(CreateTodoRequest req, CancellationToken ct)
     {
-        var res = await _todoSx.Store(req, ct);
+        var res = await _todoSx.CreateAction(req, ct);
         var locationUri = Url.ActionLink(
             action: "GetAll",
             values: new { id = res.Id }

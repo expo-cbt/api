@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using ExpoCbtApi.Data;
 using ExpoCbtApi.Features.Todos;
 
 DotNetEnv.Env.Load();
@@ -8,6 +10,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 builder.Services.AddHttpClient();
+
+builder.Services.AddDbContext<AppDbContext>(options  =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services.AddScoped<ITodoService, TodoService>();
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();
