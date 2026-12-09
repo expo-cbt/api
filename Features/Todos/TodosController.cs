@@ -5,40 +5,24 @@ namespace ExpoCbtApi.Features.Todos;
 
 [ApiController]
 [Route("api/[controller]")]
-public class TodosController(ITodoRepository todoRepo) : ControllerBase
+public class TodosController(ITodoService todoService) : ControllerBase
 {
-    private readonly ITodoRepository _todoRepo = todoRepo;
+    private readonly ITodoService _todoSx = todoService;
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<TodoResponse>>> GetAll(CancellationToken ct)
     {
-        var todos = await _todoRepo.GetAllAsync(ct);
-        var res = todos.Select(todo => new TodoResponse
-        (
-            todo.Id,
-            todo.Title,
-            todo.Completed,
-            todo.UserId
-        ));
+        var res = await _todoSx.Index(ct);
         return Ok(res);
     }
 
     [HttpPost]
     public async Task<ActionResult<TodoResponse>> Create(CreateTodoRequest req, CancellationToken ct)
     {
-        var _req = new CreateTodoPayload(1, req.Title, false);
-        var todo = await _todoRepo.CreateAsync(_req, ct);
-        var res = new TodoResponse
-        (
-            todo.Id,
-            todo.Title,
-            todo.Completed,
-            todo.UserId
-        );
-
+        var res = await _todoSx.Store(req, ct);
         var locationUri = Url.ActionLink(
             action: "GetAll",
-            values: new { id = todo.Id }
+            values: new { id = res.Id }
         );
         return Created(locationUri, res);
     }

@@ -41,16 +41,17 @@ Api/
 - Create [Todos] endpoint
   - Controller
   - DTOs
-  - Repository
+  - Repository (Rx)
   - Model
   - Validation
-  - Service
+  - Service (Sx)
 
 ## Module 2 - Database 📂
 
+- Add ConnectionStrings in `appsettings.json`
 - Configure database
   - SQLite adapter
-  - Database schema `AppDbContext.cs`
+  - Database schema `AppDbContext.cs` (\_ctx)
   - Migrations
   - Seeders
 - Configure database auto-seed
@@ -59,12 +60,14 @@ Api/
 ## Module 3 - Deployment 🚀
 
 - Configure Swagger documentation
+  - Add App, Api in `appsettings.json`
   - Refactor `Program.cs`
 - Deploy web service - Azure App Services
 
 ## Module 4 - Capstone Project 💚
 
 - Configure PostgreSQL database - Azure Flexible Server
+  - Configure environment variables
 - [Create ExpoCBT API endpoints](https://github.com/expo-cbt/_lib/blob/main/lecture-notes/ai-product-engineering/3b_DATA_MODEL.md)
 
 ### Sub-module 4A

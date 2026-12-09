@@ -4,6 +4,6 @@ namespace ExpoCbtApi.Features.Todos;
 
 public interface ITodoRepository
 {
-    Task<IEnumerable<Todo>> GetAllAsync(CancellationToken ct = default);
-    Task<Todo> CreateAsync(CreateTodoPayload payload, CancellationToken ct = default);
+    Task<IEnumerable<Todo>> ListTodos(CancellationToken ct = default);
+    Task<Todo> CreateTodo(CreateTodoPayload payload, CancellationToken ct = default);
 }
