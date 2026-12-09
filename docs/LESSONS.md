@@ -38,7 +38,7 @@ Api/
 
 - Update `Program.cs`
   - Refactor `Program.cs`
-- Create [Todos] endpoint
+- Create [Todos] endpoint - JSONPlaceholder
   - Controller
   - DTOs
   - Repository (Rx)
@@ -48,12 +48,15 @@ Api/
 
 ## Module 2 - Database 📂
 
-- Add ConnectionStrings in `appsettings.json`
-- Configure database
-  - SQLite adapter
-  - Database schema `AppDbContext.cs` (\_ctx)
-  - Migrations
-- Explore database `Data/dump.db`
+- Configure database adapter - SQLite
+  - Configure database schema in `Data/AppDbContext.cs`
+  - Register AppDbContext in `Program.cs`
+  - Add ConnectionStrings__Default to `appsettings.json`
+- Refactor [Todos] endpoint
+  - Add Timestamps to [Todo] entity
+  - Update [TodoRepository] using AppDbContext
+- Run migrations in `Dat/Migrations/`
+- Explore database `Data/dump.db` >> Open Database (in Explorer)
 
 ## Module 3 - Deployment 🚀
 
@@ -71,6 +74,7 @@ Api/
   - Add request validation rules - FluentValidation
   - Add entity configurations
   - Add seed data - Bogus
+  - Add `Data/AppDbContext.cs` (Timestamps, SoftDelete, DeletedAtQueryFilter)
 
 ### Sub-module 4A
 
