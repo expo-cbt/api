@@ -1,12 +1,17 @@
-@BaseUrl = http://localhost:5248
-@BaseApiUrl = http://localhost:5248/api
+@BaseUrl = http://localhost:8000
+@BaseApiUrl = http://localhost:8000/api
 
 GET {{BaseUrl}}/openapi/v1.json
-Accept: application/json
 
 ###
 
 GET {{BaseApiUrl}}/todos/
-Accept: application/json
 
 ###
+
+POST {{BaseApiUrl}}/todos/
+Content-Type: application/json
+
+{
+  "title": "Hey"
+}

@@ -39,11 +39,12 @@ Api/
 - Update `Program.cs`
   - Refactor `Program.cs`
 - Create [Todos] endpoint
-  - Model
-  - DTOs + Validation
   - Controller
-  - Service
+  - DTOs
   - Repository
+  - Model
+  - Validation
+  - Service
 
 ## Module 2 - Database 📂
 

@@ -1,15 +1,27 @@
+using ExpoCbtApi.Features.Todos.DTOs;
+
 namespace ExpoCbtApi.Features.Todos;
 
-public class TodoRepository(IHttpClientFactory httpCF) : ITodoRepository
+public class TodoRepository(IHttpClientFactory httpClientFactory) : ITodoRepository
 {
-    private const string BaseUrl = "https://jsonplaceholder.typicode.com";
-    private readonly IHttpClientFactory _httpCF = httpCF;
+    private const string Url = "https://jsonplaceholder.typicode.com/todos";
+    private readonly HttpClient _http = httpClientFactory.CreateClient();
 
     public async Task<IEnumerable<Todo>> GetAllAsync(CancellationToken ct = default)
     {
-        var url = $"{BaseUrl}/todos";
-        var http = _httpCF.CreateClient();
-        var data = await http.GetFromJsonAsync<IEnumerable<Todo>>(url, ct);
+        var data = await _http.GetFromJsonAsync<IEnumerable<Todo>>(Url, ct);
         return data ?? [];
+    }
+
+    public async Task<Todo> CreateAsync(CreateTodoRepositoryRequest req, CancellationToken ct = default)
+    {
+        var res = await _http.PostAsJsonAsync(Url, req, ct);
+
+        if (!res.IsSuccessStatusCode)
+            throw new HttpRequestException();
+
+        var data = await res.Content.ReadFromJsonAsync<Todo>(ct);
+
+        return data ?? throw new InvalidOperationException();
     }
 }

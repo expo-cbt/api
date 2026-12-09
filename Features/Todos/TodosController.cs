@@ -17,9 +17,29 @@ public class TodosController(ITodoRepository todoRepo) : ControllerBase
         (
             todo.Id,
             todo.Title,
-            todo.IsCompleted,
+            todo.Completed,
             todo.UserId
         ));
         return Ok(res);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<TodoResponse>> Create(CreateTodoRequest req, CancellationToken ct)
+    {
+        var _req = new CreateTodoRepositoryRequest(1, req.Title, false);
+        var todo = await _todoRepo.CreateAsync(_req, ct);
+        var res = new TodoResponse
+        (
+            todo.Id,
+            todo.Title,
+            todo.Completed,
+            todo.UserId
+        );
+
+        var locationUri = Url.ActionLink(
+            action: "GetAll",
+            values: new { id = todo.Id }
+        );
+        return Created(locationUri, res);
     }
 }
