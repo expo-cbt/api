@@ -13,9 +13,9 @@ public class TodoRepository(IHttpClientFactory httpClientFactory) : ITodoReposit
         return data ?? [];
     }
 
-    public async Task<Todo> CreateAsync(CreateTodoRepositoryRequest req, CancellationToken ct = default)
+    public async Task<Todo> CreateAsync(CreateTodoPayload payload, CancellationToken ct = default)
     {
-        var res = await _http.PostAsJsonAsync(Url, req, ct);
+        var res = await _http.PostAsJsonAsync(Url, payload, ct);
 
         if (!res.IsSuccessStatusCode)
             throw new HttpRequestException();

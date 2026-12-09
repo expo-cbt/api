@@ -26,7 +26,7 @@ public class TodosController(ITodoRepository todoRepo) : ControllerBase
     [HttpPost]
     public async Task<ActionResult<TodoResponse>> Create(CreateTodoRequest req, CancellationToken ct)
     {
-        var _req = new CreateTodoRepositoryRequest(1, req.Title, false);
+        var _req = new CreateTodoPayload(1, req.Title, false);
         var todo = await _todoRepo.CreateAsync(_req, ct);
         var res = new TodoResponse
         (
