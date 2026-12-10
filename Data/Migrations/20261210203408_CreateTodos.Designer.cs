@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ExpoCbtApi.Data.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261210174253_CreateTodo")]
-partial class _20261210174253_CreateTodo
+[Migration("20261210203408_CreateTodos")]
+partial class _20261210203408_CreateTodos
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ partial class _20261210174253_CreateTodo
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-        modelBuilder.Entity("ExpoCbtApi.Features.Todos.Todo", b =>
+        modelBuilder.Entity("ExpoCbtApi.Data.Entities.Todo", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()

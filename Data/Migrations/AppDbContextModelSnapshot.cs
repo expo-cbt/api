@@ -3,7 +3,6 @@ using System;
 using ExpoCbtApi.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
@@ -12,11 +11,14 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ExpoCbtApi.Data.Migrations;
 
 [DbContext(typeof(AppDbContext))]
-[Migration("20261210184026_CreateTodos")]
-partial class _20261210184026_CreateTodos
+partial class AppDbContextModelSnapshot : ModelSnapshot
 {
-    /// <inheritdoc />
-    protected override void BuildTargetModel(ModelBuilder modelBuilder)
+    // If you encounter a merge conflict in the line below, it means you need to
+    // discard one of the migration branches and recreate its migrations on top of
+    // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
+    public override string LastMigrationId => "20261210203408_CreateTodos";
+
+    protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
@@ -25,7 +27,7 @@ partial class _20261210184026_CreateTodos
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-        modelBuilder.Entity("ExpoCbtApi.Features.Todos.Todo", b =>
+        modelBuilder.Entity("ExpoCbtApi.Data.Entities.Todo", b =>
             {
                 var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()

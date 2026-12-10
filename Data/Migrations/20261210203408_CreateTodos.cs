@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace ExpoCbtApi.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261210183250_AddTodoTimestampsDefaults : Migration
+public partial class _20261210203408_CreateTodos : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
