@@ -1,4 +1,4 @@
-namespace ExpoCbtApi.Features.Todos;
+namespace ExpoCbtApi.Data.Entities;
 public class Todo
 {
     public int UserId { get; set; }

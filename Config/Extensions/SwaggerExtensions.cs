@@ -1,9 +1,9 @@
 using Microsoft.Extensions.Options;
 using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
-using ExpoCbtApi.Shared.Options;
+using ExpoCbtApi.Config.Options;
 
-namespace ExpoCbtApi.Shared.Extensions;
+namespace ExpoCbtApi.Config.Extensions;
 
 public static class SwaggerExtensions
 {

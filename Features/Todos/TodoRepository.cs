@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using ExpoCbtApi.Data;
+using ExpoCbtApi.Data.Entities;
 using ExpoCbtApi.Features.Todos.DTOs;
 
 namespace ExpoCbtApi.Features.Todos;

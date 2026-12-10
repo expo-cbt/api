@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using Bogus;
+using ExpoCbtApi.Config.Extensions;
 using ExpoCbtApi.Data;
-using ExpoCbtApi.Shared.Extensions;
+using ExpoCbtApi.Data.Seeders;
 using ExpoCbtApi.Features.Todos;
 
 DotNetEnv.Env.Load();
@@ -14,9 +16,11 @@ builder.Services.AddHttpClient();
 builder.Services.AddSwaggerDocsExtension(builder.Configuration);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Default"))
-    .UseSnakeCaseNamingConvention());
-
+    options
+        .UseNpgsql(builder.Configuration.GetConnectionString("Default"))
+        .UseSeeding((context, _) => DatabaseSeeder.Seed(context))
+        .UseAsyncSeeding((context, _, ct) => DatabaseSeeder.SeedAsync(context, ct))
+        .UseSnakeCaseNamingConvention());
 
 builder.Services.AddScoped<ITodoService, TodoService>();
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();
@@ -29,6 +33,15 @@ app.UseStaticFiles();
 app.MapOpenApi();
 app.MapControllers();
 app.UseSwaggerDocsExtension();
+
+if (app.Environment.IsDevelopment())
+{
+    await using (var serviceScope = app.Services.CreateAsyncScope())
+    await using (var dbContext = serviceScope.ServiceProvider.GetRequiredService<AppDbContext>())
+    {
+        await dbContext.Database.EnsureCreatedAsync();
+    }
+}
 
 // Starts the application and listens for incoming HTTP requests.
 app.Logger.LogWarning("Hello, Word!, {x}", builder.Configuration["AppInfo:Api:Build"]);

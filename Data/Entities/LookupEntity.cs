@@ -1,4 +1,4 @@
-namespace ExpoCbtApi.Shared.Entities;
+namespace ExpoCbtApi.Data.Entities;
 
 public abstract class LookupEntity
 {

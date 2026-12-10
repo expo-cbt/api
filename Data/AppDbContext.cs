@@ -1,7 +1,6 @@
-using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
-using ExpoCbtApi.Shared.Entities;
-using ExpoCbtApi.Features.Todos;
+using Microsoft.EntityFrameworkCore;
+using ExpoCbtApi.Data.Entities;
 
 namespace ExpoCbtApi.Data;
 

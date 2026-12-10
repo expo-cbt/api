@@ -75,6 +75,13 @@ dotnet ef database update
 # Refresh: roll back via Down(), then re-apply
 dotnet ef database update 0
 dotnet ef database update
+
+# Troubleshoot
+dotnet clean
+Remove-Item -Recurse -Force bin, obj
+dotnet nuget locals all --clear
+dotnet restore
+dotnet watch run
 ```
 
 #### Upgrade Packages

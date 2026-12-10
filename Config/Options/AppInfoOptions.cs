@@ -1,4 +1,4 @@
-namespace ExpoCbtApi.Shared.Options;
+namespace ExpoCbtApi.Config.Options;
 
 public class AppInfoOptions
 {
