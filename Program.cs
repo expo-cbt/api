@@ -31,5 +31,5 @@ app.MapControllers();
 app.UseSwaggerDocsExtension();
 
 // Starts the application and listens for incoming HTTP requests.
-app.Logger.LogWarning("Hello, Word!, {x}", builder.Configuration["App:Url"]);
+app.Logger.LogWarning("Hello, Word!, {x}", builder.Configuration["AppInfo:Api:Build"]);
 app.Run();

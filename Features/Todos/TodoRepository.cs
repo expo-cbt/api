@@ -19,9 +19,7 @@ public class TodoRepository(AppDbContext appDbContext) : ITodoRepository
         {
             UserId = payload.UserId,
             Title = payload.Title,
-            Completed = payload.Completed,
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
+            Completed = payload.Completed
         };
 
         _ctx.Todos.Add(todo);

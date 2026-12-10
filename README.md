@@ -52,6 +52,7 @@ dotnet add package DotNetEnv
 - C# Dev Kit - Microsoft ☑️
 - REST Client - Huachao Mao
 - SQLite - alexcvzz
+- PostgreSQL - Microsoft
 - Others...
   - Code Spell Checker - Street Side Software
   - Prettier - Code formatter - Prettier
@@ -110,10 +111,6 @@ Host=localhost;Port=5432;Database=<database_name>;Username=postgres;Password=<pa
 dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
 dotnet add package EFCore.NamingConventions
 ```
-
-
-
-
 
 ## Resources
 
