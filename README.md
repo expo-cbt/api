@@ -1,11 +1,12 @@
 # ExpoCBT Web Service API
 
-![C#](https://img.shields.io/badge/C%23-13.x-239120.svg)
-![.NET](https://img.shields.io/badge/.NET-9.x-5C2D91.svg)
+![C#](https://img.shields.io/badge/C%23-15.x-239120.svg)
+![.NET](https://img.shields.io/badge/.NET-11.x-5C2D91.svg)
 ![PostgreSQL](https://img.shields.io/badge/Postgres-18.x-316192.svg)
 
 ![Azure](https://img.shields.io/badge/azure-%230072C6.svg?style=for-the-badge&logo=microsoftazure&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger-%2385EA2D.svg?style=for-the-badge&logo=swagger&logoColor=black)
+<!-- ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) -->
 
 ## Setup
 
@@ -28,10 +29,13 @@ dotnet watch run
 [Download and install .NET SDK](https://dotnet.microsoft.com/en-us/download)
 
 ```sh
+dotnet msbuild -getProperty:LangVersion
+dotnet --version
+
 mkdir api
 cd api
 
-dotnet new webapi -n api --no-https --use-controllers -o .
+dotnet new webapi -o .
 
 dotnet add package Microsoft.EntityFrameworkCore
 dotnet add package Microsoft.EntityFrameworkCore.Tools
@@ -81,6 +85,7 @@ dotnet outdated --upgrade
 
 ```sh
 dotnet add package Swashbuckle.AspNetCore
+
 dotnet add package SwaggerThemes
 dotnet remove package SwaggerThemes
 ```
