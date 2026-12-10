@@ -17,7 +17,7 @@ dotnet restore
 dotnet ef database update
 dotnet watch run
 
-#  Local:   http://localhost:8000
+#  Local:   http://localhost:8000/api
 #  Live:    https://expocbt.azurewebsites.net/api
 ```
 
@@ -76,6 +76,16 @@ dotnet ef database update
 dotnet tool install --global dotnet-outdated-tool
 dotnet outdated --upgrade
 ```
+
+#### Swagger Documentation
+
+```sh
+dotnet add package Swashbuckle.AspNetCore
+dotnet add package SwaggerThemes
+dotnet remove package SwaggerThemes
+```
+
+
 
 ## Resources
 

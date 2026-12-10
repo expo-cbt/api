@@ -51,7 +51,7 @@ Api/
 - Configure database adapter - SQLite
   - Configure database schema in `Data/AppDbContext.cs`
   - Register AppDbContext in `Program.cs`
-  - Add ConnectionStrings__Default to `appsettings.json`
+  - Add [ConnectionStrings__Default] to `appsettings.json`
 - Refactor [Todos] endpoint
   - Add Timestamps to [Todo] entity
   - Update [TodoRepository] using AppDbContext
@@ -61,7 +61,7 @@ Api/
 ## Module 3 - Deployment 🚀
 
 - Configure Swagger documentation
-  - Add App, Api in `appsettings.json`
+  - Add [AppInfo] section to `appsettings.json`
   - Refactor `Program.cs`
 - Deploy web service - Azure App Services
 
@@ -69,7 +69,7 @@ Api/
 
 - Configure PostgreSQL database - Azure Flexible Server
   - Configure environment variables
-  - Configure Options Pattern
+  - Add Options Pattern
 - [Create ExpoCBT API endpoints](https://github.com/expo-cbt/_lib/blob/main/lecture-notes/ai-product-engineering/3b_DATA_MODEL.md)
   - Add request validation rules - FluentValidation
   - Add entity configurations
