@@ -21,6 +21,7 @@
 PascalCase: folders, files, classes, props, methods, constants, endpoint names\* (by default)
 camelCase: params, args, variables
 _camelCase: private props (fields)
+snake_case: database name, columns
 ```
 
 ```sh
@@ -56,14 +57,16 @@ Api/
   - Add Timestamps to [Todo] entity
   - Update [TodoRepository] using AppDbContext
 - Run migrations in `Dat/Migrations/`
-- Explore database `Data/dump.db` >> Open Database (in Explorer)
+- Explore database `Data/main.db` >> Open Database (in Explorer)
 
 ## Module 3 - Deployment 🚀
 
 - Configure Swagger documentation
   - Add [AppInfo] section to `appsettings.json`
   - Refactor `Program.cs`
-- Deploy web service - Azure App Services
+- [Deploy web service](https://portal.azure.com/)
+  - Static Web Apps
+  - Azure App Services
 
 ## Module 4 - Capstone Project 💚
 

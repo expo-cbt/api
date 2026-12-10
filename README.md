@@ -2,7 +2,7 @@
 
 ![C#](https://img.shields.io/badge/C%23-15.x-239120.svg)
 ![.NET](https://img.shields.io/badge/.NET-11.x-5C2D91.svg)
-<!-- ![PostgreSQL](https://img.shields.io/badge/Postgres-18.x-316192.svg) -->
+![PostgreSQL](https://img.shields.io/badge/Postgres-18.x-316192.svg)
 
 ![Azure](https://img.shields.io/badge/azure-%230072C6.svg?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
@@ -42,6 +42,7 @@ dotnet add package Microsoft.EntityFrameworkCore
 dotnet add package Microsoft.EntityFrameworkCore.Tools
 dotnet add package Microsoft.EntityFrameworkCore.Design
 dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+dotnet add package DotNetEnv
 ```
 
 #### VS Code Extensions
@@ -90,6 +91,27 @@ dotnet add package Swashbuckle.AspNetCore
 dotnet add package SwaggerThemes
 dotnet remove package SwaggerThemes
 ```
+
+#### PostgreSQL (Powershell)
+
+```sh
+winget search PostgreSQL.PostgreSQL
+winget install PostgreSQL.PostgreSQL.18
+
+# Add C:\Program Files\PostgreSQL\18\bin to User/System PATH
+psql --version
+
+# Login
+psql -U postgres
+
+# Connection String
+Host=localhost;Port=5432;Database=<database_name>;Username=postgres;Password=<password>
+
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
+dotnet add package EFCore.NamingConventions
+```
+
+
 
 
 

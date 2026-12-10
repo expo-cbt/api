@@ -14,7 +14,8 @@ builder.Services.AddHttpClient();
 builder.Services.AddSwaggerDocsExtension(builder.Configuration);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default"))
+    .UseSnakeCaseNamingConvention());
 
 
 builder.Services.AddScoped<ITodoService, TodoService>();
