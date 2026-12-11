@@ -9,23 +9,23 @@ public class AppInfoOptions
     public string Slug { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string Url { get; set; } = string.Empty;
-    public ApiDto Api { get; set; } = new ApiDto();
-    public LicenseDto License { get; set; } = new LicenseDto();
-    public OwnerDto Owner { get; set; } = new OwnerDto();
+    public AppInfoApi Api { get; set; } = new AppInfoApi();
+    public AppInfoLicense License { get; set; } = new AppInfoLicense();
+    public AppInfoOwner Owner { get; set; } = new AppInfoOwner();
 }
 
-public class ApiDto
+public class AppInfoApi
 {
     public string Version { get; set; } = string.Empty;
     public string Url { get; set; } = string.Empty;
     public long Build { get; set; }
 }
-public class LicenseDto
+public class AppInfoLicense
 {
     public string Name { get; set; } = string.Empty;
     public string Url { get; set; } = string.Empty;
 }
-public record OwnerDto
+public record AppInfoOwner
 {
     public string Name { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
