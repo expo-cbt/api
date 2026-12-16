@@ -6,6 +6,7 @@
 
 ![Azure](https://img.shields.io/badge/azure-%230072C6.svg?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+
 <!-- ![Swagger](https://img.shields.io/badge/Swagger-%2385EA2D.svg?style=for-the-badge&logo=swagger&logoColor=black) -->
 <!-- ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) -->
 
@@ -38,12 +39,30 @@ cd api
 
 dotnet new webapi -o .
 
+# ORM
 dotnet add package Microsoft.EntityFrameworkCore
 dotnet add package Microsoft.EntityFrameworkCore.Tools
 dotnet add package Microsoft.EntityFrameworkCore.Design
-dotnet add package Microsoft.EntityFrameworkCore.Sqlite
 dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore
+
+# Database
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
+dotnet add package EFCore.NamingConventions
+
+# Swagger
+dotnet add package Microsoft.AspNetCore.OpenApi
+dotnet add package Swashbuckle.AspNetCore
+
 dotnet add package DotNetEnv
+
+dotnet add package FluentValidation.DependencyInjectionExtensions
+
+# Seeder
+dotnet add package Bogus
+
+dotnet add package MailKit
+
 ```
 
 #### VS Code Extensions
@@ -59,6 +78,13 @@ dotnet add package DotNetEnv
   - Prettier - Code formatter - Prettier
 
 ## Cheatsheet
+
+#### Upgrade Packages
+
+```sh
+dotnet tool install --global dotnet-outdated-tool
+dotnet outdated --upgrade
+```
 
 #### Migrations
 
@@ -85,22 +111,6 @@ dotnet restore
 dotnet watch run
 ```
 
-#### Upgrade Packages
-
-```sh
-dotnet tool install --global dotnet-outdated-tool
-dotnet outdated --upgrade
-```
-
-#### Swagger Documentation
-
-```sh
-dotnet add package Swashbuckle.AspNetCore
-
-dotnet add package SwaggerThemes
-dotnet remove package SwaggerThemes
-```
-
 #### PostgreSQL (Powershell)
 
 ```sh
@@ -115,12 +125,7 @@ psql -U postgres
 
 # Connection String
 Host=localhost;Port=5432;Database=<database_name>;Username=postgres;Password=<password>
-
-dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
-dotnet add package EFCore.NamingConventions
 ```
-
-#### 
 
 ## Resources
 
