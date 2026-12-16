@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using FluentValidation;
 using ExpoCbtApi.Config.Extensions;
 using ExpoCbtApi.Data;
 using ExpoCbtApi.Data.Entities;
@@ -30,6 +31,7 @@ builder.Services
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();    
 
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddScoped<ITodoService, TodoService>();
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();
 
