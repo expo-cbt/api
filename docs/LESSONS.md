@@ -83,7 +83,7 @@ Api/
 
 ```sh
 # Models
-/ User (AppUser)
+/ User
 / Exam
 ```
 

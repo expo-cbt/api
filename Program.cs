@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Bogus;
 using ExpoCbtApi.Config.Extensions;
 using ExpoCbtApi.Data;
 using ExpoCbtApi.Data.Seeders;

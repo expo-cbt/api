@@ -1,13 +1,15 @@
 namespace ExpoCbtApi.Data.Entities;
 
-public class BaseEntity : AuditableEntity
+public abstract class BaseEntity
 {
-    public Guid Id { get; set; }
-
+    public int Guid { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? DeletedAt { get; set; }
 }
 
-public class BaseEntityWithUser : BaseEntity
+public abstract class BaseEntityWithUser : BaseEntity
 {
-    public Guid UserId { get; set; }
-    // public User User { get; set; }
+    public required string UserId { get; set; }
+    public User? User { get; set; }
 }

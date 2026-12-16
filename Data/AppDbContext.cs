@@ -1,10 +1,11 @@
-using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using System.Linq.Expressions;
 using ExpoCbtApi.Data.Entities;
 
 namespace ExpoCbtApi.Data;
 
-public class AppDbContext : DbContext
+public class AppDbContext : IdentityDbContext<User>
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
@@ -12,6 +13,13 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // base.OnModelCreating(modelBuilder);
+
+        // modelBuilder.Entity<User>(u =>
+        // {
+        //     u.OwnsOne(x => x.Address, a => a.OwnsOne(y => y.Geo));
+        //     u.OwnsOne(x => x.Company);
+        // });
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
             if (!typeof(BaseEntity).IsAssignableFrom(entityType.ClrType)) continue;

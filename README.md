@@ -1,4 +1,4 @@
-# ExpoCBT Web Service API
+# ExpoCBT API
 
 ![C#](https://img.shields.io/badge/C%23-15.x-239120.svg)
 ![.NET](https://img.shields.io/badge/.NET-11.x-5C2D91.svg)
@@ -42,6 +42,7 @@ dotnet add package Microsoft.EntityFrameworkCore
 dotnet add package Microsoft.EntityFrameworkCore.Tools
 dotnet add package Microsoft.EntityFrameworkCore.Design
 dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore
 dotnet add package DotNetEnv
 ```
 
@@ -118,6 +119,8 @@ Host=localhost;Port=5432;Database=<database_name>;Username=postgres;Password=<pa
 dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
 dotnet add package EFCore.NamingConventions
 ```
+
+#### 
 
 ## Resources
 
