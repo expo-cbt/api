@@ -26,15 +26,19 @@ namespace ExpoCbtApi.Data.Entities;
 /// </remarks>
 
 
-public class User : IdentityUser
+public class User : IdentityUser, IAuditable
 {
     public required string Name { get; set; }
     public string? Website { get; set; }
     public UserAddress? Address { get; set; }
     public UserCompany? Company { get; set; }
+    // ////////////////////////////////////////////////////////
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public string? CreatedBy { get; set; }
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+    public string? UpdatedBy { get; set; }
     public DateTime? DeletedAt { get; set; }
+    public string? DeletedBy { get; set; }
 
 }
 

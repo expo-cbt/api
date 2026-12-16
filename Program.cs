@@ -1,8 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using ExpoCbtApi.Config.Extensions;
 using ExpoCbtApi.Data;
+using ExpoCbtApi.Data.Entities;
 using ExpoCbtApi.Data.Seeders;
 using ExpoCbtApi.Features.Todos;
+using ExpoCbtApi.Shared.Utils;
 
 DotNetEnv.Env.Load();
 
@@ -20,6 +22,13 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         .UseSeeding((context, _) => DatabaseSeeder.Seed(context))
         .UseAsyncSeeding((context, _, ct) => DatabaseSeeder.SeedAsync(context, ct))
         .UseSnakeCaseNamingConvention());
+
+builder.Services
+    .AddIdentityCore<User>()
+    .AddEntityFrameworkStores<AppDbContext>();
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();    
 
 builder.Services.AddScoped<ITodoService, TodoService>();
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();

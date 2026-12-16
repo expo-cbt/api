@@ -2,24 +2,27 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using System.Linq.Expressions;
 using ExpoCbtApi.Data.Entities;
+using ExpoCbtApi.Shared.Utils;
 
 namespace ExpoCbtApi.Data;
 
 public class AppDbContext : IdentityDbContext<User>
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    private readonly ICurrentUser _currentUser;
+    public AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUser currentUser)
+    : base(options)
+    {
+        _currentUser = currentUser;
+    }
 
     public DbSet<Todo> Todos => Set<Todo>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // base.OnModelCreating(modelBuilder);
+        base.OnModelCreating(modelBuilder); // required for Identity tables
 
-        // modelBuilder.Entity<User>(u =>
-        // {
-        //     u.OwnsOne(x => x.Address, a => a.OwnsOne(y => y.Geo));
-        //     u.OwnsOne(x => x.Company);
-        // });
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
             if (!typeof(BaseEntity).IsAssignableFrom(entityType.ClrType)) continue;
@@ -36,22 +39,26 @@ public class AppDbContext : IdentityDbContext<User>
     public override Task<int> SaveChangesAsync(CancellationToken ct = default)
     {
         var now = DateTime.UtcNow;
+        var userId = _currentUser.Id;
 
-        foreach (var entry in ChangeTracker.Entries<BaseEntity>())
+        foreach (var entry in ChangeTracker.Entries<IAuditable>())
         {
             switch (entry.State)
             {
                 case EntityState.Added:
-                    entry.Entity.CreatedAt = now;
-                    entry.Entity.UpdatedAt = now;
+                    entry.Entity.CreatedBy = userId;
+                    entry.Entity.UpdatedBy = userId;
                     break;
                 case EntityState.Modified:
                     entry.Entity.UpdatedAt = now;
+                    entry.Entity.UpdatedBy = userId;
                     break;
                 case EntityState.Deleted:
                     entry.State = EntityState.Modified; // soft delete
                     entry.Entity.DeletedAt = now;
-                    entry.Entity.UpdatedAt = now;
+                    entry.Entity.DeletedBy = userId;
+                    // entry.Entity.UpdatedAt = now;
+                    // entry.Entity.UpdatedBy = userId;
                     break;
             }
         }
