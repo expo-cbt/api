@@ -2,17 +2,17 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using System.Linq.Expressions;
 using ExpoCbtApi.Data.Entities;
-using ExpoCbtApi.Shared.Utils;
+using ExpoCbtApi.Shared.Services;
 
 namespace ExpoCbtApi.Data;
 
 public class AppDbContext : IdentityDbContext<User>
 {
-    private readonly ICurrentUser _currentUser;
-    public AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUser currentUser)
+    private readonly ICurrentUserService _currentUserSx;
+    public AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUserService currentUserService)
     : base(options)
     {
-        _currentUser = currentUser;
+        _currentUserSx = currentUserService;
     }
 
     public DbSet<Todo> Todos => Set<Todo>();
@@ -39,7 +39,7 @@ public class AppDbContext : IdentityDbContext<User>
     public override Task<int> SaveChangesAsync(CancellationToken ct = default)
     {
         var now = DateTime.UtcNow;
-        var userId = _currentUser.Id;
+        var userId = _currentUserSx.Id;
 
         foreach (var entry in ChangeTracker.Entries<IAuditable>())
         {

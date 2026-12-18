@@ -65,12 +65,12 @@ Api/
   - Add [AppInfo] section to `appsettings.json`
   - Refactor `Program.cs`
 - [Deploy web service](https://portal.azure.com/)
+  - App Services (F1)
   - Static Web Apps
-  - Azure App Services
 
 ## Module 4 - Capstone Project 💚
 
-- Configure PostgreSQL database - Azure Flexible Server
+- Configure PostgreSQL database - PostgreSQL Flexible Server, Supabase, Neon
   - Configure environment variables
   - Add Options Pattern
 - [Create ExpoCBT API endpoints](https://github.com/expo-cbt/_lib/blob/main/lecture-notes/ai-product-engineering/3b_DATA_MODEL.md)

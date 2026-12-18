@@ -7,10 +7,10 @@ namespace ExpoCbtApi.Config.Extensions;
 
 public static class SwaggerExtensions
 {
-    public static IServiceCollection AddSwaggerDocsExtension(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddSwaggerDocsExtension(this IServiceCollection services, IConfiguration cfg)
     {
         services.Configure<AppInfoOptions>(
-          configuration.GetSection(AppInfoOptions.SectionName));
+          cfg.GetSection(AppInfoOptions.SectionName));
 
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen();

@@ -5,7 +5,7 @@ using ExpoCbtApi.Data;
 using ExpoCbtApi.Data.Entities;
 using ExpoCbtApi.Data.Seeders;
 using ExpoCbtApi.Features.Todos;
-using ExpoCbtApi.Shared.Utils;
+using ExpoCbtApi.Shared.Services;
 
 DotNetEnv.Env.Load();
 
@@ -29,11 +29,12 @@ builder.Services
     .AddEntityFrameworkStores<AppDbContext>();
 
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<ICurrentUser, CurrentUser>();    
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddScoped<ITodoService, TodoService>();
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();
+builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
 // Builds the configured web application and prepares the HTTP request pipeline.
 var app = builder.Build();

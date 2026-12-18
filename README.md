@@ -39,30 +39,35 @@ cd api
 
 dotnet new webapi -o .
 
-# ORM
-dotnet add package Microsoft.EntityFrameworkCore
-dotnet add package Microsoft.EntityFrameworkCore.Tools
-dotnet add package Microsoft.EntityFrameworkCore.Design
-dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore
-
 # Database
 dotnet add package Microsoft.EntityFrameworkCore.Sqlite
 dotnet add package Npgsql.EntityFrameworkCore.PostgreSQL
 dotnet add package EFCore.NamingConventions
 
+# ORM
+dotnet add package Microsoft.EntityFrameworkCore
+dotnet add package Microsoft.EntityFrameworkCore.Tools
+dotnet add package Microsoft.EntityFrameworkCore.Design
+
+# Auth
+dotnet add package Microsoft.AspNetCore.Identity.EntityFrameworkCore
+dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer
+
 # Swagger
 dotnet add package Microsoft.AspNetCore.OpenApi
 dotnet add package Swashbuckle.AspNetCore
 
+# Env
 dotnet add package DotNetEnv
 
+# Validation
 dotnet add package FluentValidation.DependencyInjectionExtensions
 
 # Seeder
 dotnet add package Bogus
 
+# Mailer
 dotnet add package MailKit
-
 ```
 
 #### VS Code Extensions
