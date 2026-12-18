@@ -1,19 +1,16 @@
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using System.Linq.Expressions;
+using System.Security.Claims;
 using ExpoCbtApi.Data.Entities;
-using ExpoCbtApi.Shared.Services;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace ExpoCbtApi.Data;
 
-public class AppDbContext : IdentityDbContext<User>
+public class AppDbContext(DbContextOptions<AppDbContext> options, IHttpContextAccessor accessor)
+    : IdentityDbContext<User>(options)
 {
-    private readonly ICurrentUserService _currentUserSx;
-    public AppDbContext(DbContextOptions<AppDbContext> options, ICurrentUserService currentUserService)
-    : base(options)
-    {
-        _currentUserSx = currentUserService;
-    }
+    private string? UserId =>
+        accessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
     public DbSet<Todo> Todos => Set<Todo>();
 
@@ -36,10 +33,22 @@ public class AppDbContext : IdentityDbContext<User>
         }
     }
 
+    public override int SaveChanges()
+    {
+        ApplyAudit();
+        return base.SaveChanges();
+    }
+
     public override Task<int> SaveChangesAsync(CancellationToken ct = default)
     {
+        ApplyAudit();
+        return base.SaveChangesAsync(ct);
+    }
+
+    private void ApplyAudit()
+    {
         var now = DateTime.UtcNow;
-        var userId = _currentUserSx.Id;
+        var userId = UserId;
 
         foreach (var entry in ChangeTracker.Entries<IAuditable>())
         {
@@ -57,12 +66,8 @@ public class AppDbContext : IdentityDbContext<User>
                     entry.State = EntityState.Modified; // soft delete
                     entry.Entity.DeletedAt = now;
                     entry.Entity.DeletedBy = userId;
-                    // entry.Entity.UpdatedAt = now;
-                    // entry.Entity.UpdatedBy = userId;
                     break;
             }
         }
-
-        return base.SaveChangesAsync(ct);
     }
 }

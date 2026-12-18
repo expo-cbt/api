@@ -1,6 +1,4 @@
-using FluentValidation;
-
-namespace ExpoCbtApi.Features.Users.DTOs;
+namespace ExpoCbtApi.Features.Users.Validators;
 
 public class CreateUserRequestValidator : AbstractValidator<CreateUserRequest>
 {
