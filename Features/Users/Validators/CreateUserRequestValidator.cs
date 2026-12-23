@@ -1,3 +1,6 @@
+using ExpoCbtApi.Features.Users.DTOs;
+using FluentValidation;
+
 namespace ExpoCbtApi.Features.Users.Validators;
 
 public class CreateUserRequestValidator : AbstractValidator<CreateUserRequest>
@@ -6,12 +9,12 @@ public class CreateUserRequestValidator : AbstractValidator<CreateUserRequest>
     {
         RuleFor(x => x.Name)
             .NotEmpty()
-            .MaximumLength(100);
+            .MaximumLength(50);
 
         RuleFor(x => x.Email)
             .NotEmpty()
             .EmailAddress()
-            .MaximumLength(256);
+            .MaximumLength(50);
 
         RuleFor(x => x.Password)
             .NotEmpty()
@@ -22,7 +25,7 @@ public class CreateUserRequestValidator : AbstractValidator<CreateUserRequest>
 
         When(x => x.Company is not null, () =>
         {
-            RuleFor(x => x.Company!.Name).MaximumLength(150);
+            RuleFor(x => x.Company!.Name).MaximumLength(50);
         });
     }
 }

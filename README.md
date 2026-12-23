@@ -21,7 +21,6 @@ dotnet ef database update
 dotnet watch run
 
 #  Local:   http://localhost:8000/api
-#  Live:    https://expocbt.azurewebsites.net/api
 ```
 
 ## Documentation
